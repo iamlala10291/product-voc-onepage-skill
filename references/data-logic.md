@@ -99,3 +99,16 @@ Use explicit labels in the report:
 
 If a figure comes from a screenshot or daily manual reading, record the date coverage and aggregation method.
 
+
+## 从原始会话到可复算的汇总
+
+先保留本地证据表，再生成 [复核输入](../templates/reviewed.example.json)。一份文件只放同一个统计范围。先核对日期缺口、索引覆盖、店铺和商品版本。未同步、筛选错误、样本为空都要单列。
+
+1. 先读客户第一句有业务含义的话，再读上下文。问“会漏吗”是顾虑，“昨天收到的杯子倒过来会漏”是已购问题。先咨询后投诉时，按首次进线目的定阶段，事件另判。只有“这个呢”且找不到关联商品时保留 unknown。机器人主动介绍、商品卡曝光、转人工标记均不能单独作证。
+2. 售后还原首次求助原因，再对照用户原话、子单备注、母单分类与物流节点。原单无备注、换货单补记漏水时，保留两条证据和冲突标记。AI 默认分类不覆盖原声。重跑后按原会话、订单、商品版本复查，列出新增、消失和仍冲突的记录。
+3. 本地留存证据索引、复核人和版本。输入仅用替代代号。id 在本范围内唯一，customer 缺失用 null。stage 取 presale / after_sale / other / unknown。issue 独立取 confirmed / candidate / none / unknown。confirmed 需要 evidence 代号，只说明有实际反馈，不能推出产品责任。严重问题另做逐案复核。
+4. paidOrders 只填咨询之后、同店同商品当日可核验的关联支付订单代号。无支付且观察窗完整填 []，数据缺失或仅有弱关联填 null。多次咨询共用一单时，关联会话可有多通，订单只算一笔。要做独占归因须另定归因规则。tasks 为多标签，同一任务一通只计一次，无法归类填 []。
+
+运行 `node scripts/audit_voc.mjs templates/reviewed.example.json`。示例共 6 通候选、4 通纯售前、3 通可观察、2 通关联支付、1 笔去重订单。支付缺失 1 通，故 observedRate 为 2/3，fullRate 留空。不要把 2/3 报成全盘转化率。候选与实际事件分列，客户数仅含有标识的询单客户。
+
+写入一页报告时，将统计范围与缺口写在 meta，数量和单位放 data.scopeCards。漏斗各层统一用会话，并逐层核对包含关系。按任务选一个顾虑，记录原问法、证据等级、人工和机器人各怎么答、页面哪里该改、谁验证。复盘要列出改前后同口径分子分母、活动和渠道变化，不将同期变化写成因果。

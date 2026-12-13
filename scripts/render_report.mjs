@@ -8,7 +8,7 @@ if (!htmlPath || !outputPath) {
   process.exit(1);
 }
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, channel: process.env.VOC_BROWSER_CHANNEL || undefined });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(path.resolve(htmlPath)).href, { waitUntil: "networkidle" });

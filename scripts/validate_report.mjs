@@ -12,7 +12,7 @@ if (!htmlPath) {
 const source = fs.readFileSync(htmlPath, 'utf8');
 const forbidden = [/TODO/gi, /昨天/g, /新证据/g, /<del\b/gi, /<ins\b/gi, /\/Users\//g, /\/Volumes\//g];
 const staticHits = forbidden.flatMap(rx => (source.match(rx) || []).map(v => `${rx}:${v}`));
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, channel: process.env.VOC_BROWSER_CHANNEL || undefined });
 const failures = [];
 const results = [];
 

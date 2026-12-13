@@ -9,7 +9,7 @@ const htmlPath = path.resolve("examples/ankni-fragrance-lubricant-inbound-map.ht
 const pngPath = path.resolve("examples/ankni-fragrance-lubricant-inbound-map-4k.png");
 
 test("responsive ANKNI mind map allows vertical wheel scrolling", async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.VOC_BROWSER_CHANNEL || undefined });
   try {
     const page = await browser.newPage({ viewport: { width: 900, height: 1200 } });
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle" });
@@ -24,8 +24,9 @@ test("responsive ANKNI mind map allows vertical wheel scrolling", async () => {
     assert.ok(before.scrollHeight > before.viewportHeight, "the responsive page must be taller than the viewport");
     assert.ok(before.scrollWidth <= before.viewportWidth, "the scaled map must not create horizontal overflow");
     assert.notEqual(before.overflowY, "hidden", "vertical overflow must remain scrollable");
+    await page.mouse.move(450, 450);
     await page.mouse.wheel(0, 900);
-    await page.waitForTimeout(80);
+    await page.waitForFunction(y => window.scrollY > y, before.scrollY, { timeout: 5000 });
     const afterY = await page.evaluate(() => window.scrollY);
     assert.ok(afterY > before.scrollY, "mouse-wheel input must move the page vertically");
   } finally {
@@ -34,7 +35,7 @@ test("responsive ANKNI mind map allows vertical wheel scrolling", async () => {
 });
 
 test("ANKNI artifact is a connected 3840 by 14400 mind map with nine task subtrees", async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.VOC_BROWSER_CHANNEL || undefined });
   try {
     const page = await browser.newPage({ viewport: { width: 3840, height: 1800 } });
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle" });
@@ -74,7 +75,7 @@ test("ANKNI artifact is a connected 3840 by 14400 mind map with nine task subtre
 });
 
 test("mind-map nodes stay inside the 14400px canvas without clipping", async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.VOC_BROWSER_CHANNEL || undefined });
   try {
     const page = await browser.newPage({ viewport: { width: 3840, height: 1800 } });
     await page.goto(pathToFileURL(htmlPath).href, { waitUntil: "networkidle" });

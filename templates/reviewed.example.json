@@ -1,0 +1,11 @@
+{
+  "scope": {"period":"示例周（本地自然日）","channel":"示例渠道","shop":"示例店","agent":"全组","category":"出行用品","product":"折叠杯 A","coverage":"虚构样本，周日支付数据待补"},
+  "sessions": [
+    {"id":"s1","customer":"u1","stage":"presale","tasks":["容量","密封","容量"],"paidOrders":["p1"],"issue":"none"},
+    {"id":"s2","customer":"u1","stage":"presale","tasks":["密封"],"paidOrders":["p1"],"issue":"candidate"},
+    {"id":"s3","customer":"u2","stage":"after_sale","tasks":[],"paidOrders":null,"issue":"confirmed","evidence":"E3"},
+    {"id":"s4","customer":null,"stage":"presale","tasks":[],"paidOrders":[],"issue":"none"},
+    {"id":"s5","customer":"u3","stage":"presale","tasks":["容量"],"paidOrders":null,"issue":"none"},
+    {"id":"s6","customer":null,"stage":"unknown","tasks":[],"paidOrders":null,"issue":"unknown"}
+  ]
+}

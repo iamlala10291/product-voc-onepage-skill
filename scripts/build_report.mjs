@@ -14,7 +14,7 @@ const template = fs.readFileSync(templatePath, 'utf8');
 if (!template.includes('__REPORT_DATA__')) throw new Error('Template placeholder __REPORT_DATA__ not found');
 
 const safeJson = JSON.stringify(config).replace(/</g, '\\u003c').replace(/-->/g, '--\\u003e');
-const output = template.replace('__REPORT_DATA__', safeJson);
+const output = template.replace('__REPORT_DATA__', () => safeJson);
 fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
 fs.writeFileSync(outputPath, output, 'utf8');
 console.log(`Built ${path.resolve(outputPath)}`);

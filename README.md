@@ -2,6 +2,28 @@
 
 A reusable Codex skill for evidence-graded, management-ready single-product VOC and inquiry-loss analysis, with a product-detail-driven 2160×5760 long infographic.
 
+## 中文快速复核
+
+从[虚构会话样例](templates/reviewed.example.json)开始。按[证据和去重规则](references/data-logic.md#从原始会话到可复算的汇总)完成人工复核，再在仓库目录运行下列命令。只需 Node.js，无需安装浏览器。
+
+```sh
+node scripts/audit_voc.mjs templates/reviewed.example.json
+```
+
+核对纯售前、支付观察缺口、去重订单、多任务和实际事件后，再制作一页报告。原始明细和回查索引保存在仓库外。脚本统计复核结果，不猜测意图。
+
+## 团队交接示例
+
+同一句“放包里方便吗”，可能问折叠尺寸，也可能担心漏水。可任选一步独立使用。
+
+1. 单品复核时区分购买前担忧和已发生的漏水，核实同一笔订单是否被重复计算。
+2. 做品类分析时比较不同规格和渠道，邀请愿意回访的客户还原上次使用过程，记录反例。
+3. 维护任务库时分出空杯收纳和装水携带两条追问，分别核对人工回答、机器人和页面，再复测。
+
+只交接脱敏场景、统计范围、分子分母、证据等级和待核项。各工具的输入格式不同，按说明映射，示例数字不跨表拼接。
+
+[品类用户洞察](https://github.com/iamlala10291/zqf-category-user-insight) · [单品用户任务库](https://github.com/iamlala10291/single-product-user-task-library)
+
 ## What it fixes
 
 Single-product reports often mix keyword hits with real inquiries, visitor profiles with buyer profiles, and shipment-stage refunds with product-experience refunds. They also tend to blame customer service for a problem that may originate in traffic, product expression, activity rules, fulfillment, or after-sale handling.

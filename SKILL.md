@@ -7,6 +7,16 @@ description: Use this skill whenever the user asks for a single-product VOC or i
 
 Build a defensible, directly usable single-product report. Diagnose the whole product link, not only customer-service execution. Keep facts, supported candidates, inferences, and unknowns visibly separate.
 
+## 中文快速复核
+
+从[虚构会话样例](templates/reviewed.example.json)开始。按[证据和去重规则](references/data-logic.md#从原始会话到可复算的汇总)完成人工复核，再在仓库目录运行下列命令。只需 Node.js，无需安装浏览器。
+
+```sh
+node scripts/audit_voc.mjs templates/reviewed.example.json
+```
+
+核对纯售前、支付观察缺口、去重订单、多任务和实际事件后，再制作一页报告。原始明细和回查索引保存在仓库外。脚本统计复核结果，不猜测意图。
+
 ## Read first
 
 Read only the references needed for the current task, but always read these three:
